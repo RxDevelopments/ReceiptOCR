@@ -1,0 +1,14 @@
+services:
+  ocr-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Optional: Mount application code for live reloading during development
+      - ./app:/app/app
+      - ./tests:/app/tests
+    restart: always
